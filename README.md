@@ -1,6 +1,9 @@
-# airplay-receiver-android
+# airplay-research-prototype
+
+> **Overview (EN):** A work-in-progress research prototype, for Android TV / Google TV, that explores how far an "AirPlay-like" media receiver can be built using only public, standards-based interfaces (DNS-SD/mDNS `_airplay._tcp`, a TCP listener, and an HTTP `GET /info` plist). It is written in Kotlin with Media3/ExoPlayer and focuses on 4K-resilient leanback UI, 1080p playback, and codec / low-latency capability probing. It **deliberately stops at the legal boundary**: pairing, MFi authentication, encryption, and DRM are *not* implemented and the server returns `501` for them. It is **not** AirPlay-compatible, does not bypass MFi, and plays no DRM-protected content. **Not affiliated with Apple.** Useful as a reference for Android TV UI/codec validation and for studying the public-interface surface of AirPlay-style discovery. **Status: work in progress (Phase 5.6).**
 
 Google TV / Android TV 上で動作する「AirPlay 風レシーバーアプリ」の技術検証 MVP。
+（GitHub リポジトリ名: `airplay-research-prototype`）
 
 本リポジトリは **MVP（最小実証）** であり、製品化を前提とした完成品ではありません。
 
@@ -81,6 +84,21 @@ Google TV / Android TV 上で動作する「AirPlay 風レシーバーアプリ�
 - px 固定 UI を作らない。
 - 既存ファイルを勝手に破壊しない。
 - 端末依存の問題をコードだけで解決できると仮定しない。
+
+## ビルドと実行 / Installation & Usage
+
+前提: Android Studio (Giraffe 以降) または Android SDK + JDK 17。Android TV / Google TV エミュレータ、もしくは実機 (Chromecast with Google TV / Nvidia Shield 等)。
+
+```bash
+# クローン後、プロジェクトルートで
+./gradlew assembleDebug                 # APK をビルド
+adb install -r app/build/outputs/apk/debug/app-debug.apk   # 端末/エミュレータへ導入
+adb shell monkey -p com.example.airplayreceiver -c android.intent.category.LEANBACK_LAUNCHER 1  # 起動
+```
+
+- 初回は `local.properties` に SDK パスが必要（Android Studio が自動生成。手動の場合は `sdk.dir=/Users/<you>/Library/Android/sdk`）。本ファイルは `.gitignore` 済み。
+- 詳細なセットアップ手順は [docs/setup.md](docs/setup.md)、エミュレータの制約は [docs/limitations.md](docs/limitations.md) を参照。
+- mDNS 公告・画面ミラーリング一覧表示の検証は**実機 + 同一 Wi-Fi が必須**（エミュレータの NAT では不可）。
 
 ## 現在の状態 (Current status)
 
