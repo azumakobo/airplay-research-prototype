@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 視認性確保のため濃色背景 + 高輝度文字 -->
+    <color name="bg_primary">#0E1116</color>
+    <color name="bg_panel">#161B22</color>
+    <color name="bg_log">#0A0D11</color>
+
+    <color name="fg_primary">#E6EDF3</color>
+    <color name="fg_secondary">#9BA8B7</color>
+    <color name="fg_label">#7C8B9C</color>
+
+    <color name="accent_idle">#5A6472</color>
+    <color name="accent_waiting">#F0B429</color>
+    <color name="accent_connected">#58A6FF</color>
+    <color name="accent_playing">#3FB950</color>
+    <color name="accent_error">#F85149</color>
+
+    <color name="focus_outline">#58A6FF</color>
+</resources>

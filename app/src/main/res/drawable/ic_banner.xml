@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Leanback ランチャー用のバナーアイコン (320 x 180 dp 相当)。
+    vector drawable とすることで 4K テレビでも粗く見えない。
+    architecture.md §2.2 に準拠。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <path
+        android:fillColor="#0E1116"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <path
+        android:fillColor="#58A6FF"
+        android:pathData="M160,40
+                          L210,130
+                          L110,130
+                          Z" />
+
+    <path
+        android:fillColor="#E6EDF3"
+        android:pathData="M120,150
+                          h80
+                          a4,4 0 0 1 0,8
+                          h-80
+                          a4,4 0 0 1 0,-8 Z" />
+</vector>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Phase 3: フォーカス可能なパネル背景。
+    focus 時にアウトラインの色を強調表示することで、TV リモコン操作中に
+    現在どのパネルにフォーカスが当たっているかを視認できる。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bg_panel" />
+            <stroke
+                android:width="@dimen/focus_outline_width"
+                android:color="@color/focus_outline" />
+            <corners android:radius="@dimen/focus_corner_radius" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bg_panel" />
+            <corners android:radius="@dimen/focus_corner_radius" />
+        </shape>
+    </item>
+</selector>

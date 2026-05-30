@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        architecture.md §2.3 / §2.4 の最小サイズに準拠。
+        TV は遠距離視聴を前提とするため、PC アプリより大きめに取る。
+        実機での見え方は P1-T5 で再評価する。
+    -->
+
+    <!-- 文字サイズ -->
+    <dimen name="text_size_log">14sp</dimen>            <!-- Phase 3: 1080p AVD 論理空間が狭いため 16→14sp に下げる (architecture.md §2.3 更新) -->
+    <dimen name="text_size_body">20sp</dimen>
+    <dimen name="text_size_status">24sp</dimen>
+    <dimen name="text_size_heading">32sp</dimen>
+    <dimen name="text_size_app_title">40sp</dimen>
+
+    <!--
+        優先パネル (Phase 3): 1 行 1 項目の inline スタイル。
+        1080p AVD は右コンテナ幅 ≈ 289dp、内側 padding 引いて約 241dp。
+        label_width 130dp + value 残り ≈ 110dp で 22sp × 約 8 文字を表示可能。
+        decoder のように長い値は ellipsize="end" で末尾省略。
+    -->
+    <dimen name="priority_row_label_size">16sp</dimen>
+    <dimen name="priority_row_value_size">22sp</dimen>
+    <dimen name="priority_row_label_width">130dp</dimen>
+    <dimen name="priority_row_gap">8dp</dimen>
+
+    <!-- レイアウト寸法 -->
+    <dimen name="safe_area_horizontal">96dp</dimen> <!-- 1920dp 横幅で約 5% -->
+    <dimen name="safe_area_vertical">54dp</dimen>   <!-- 1080dp 縦幅で約 5% -->
+    <dimen name="panel_padding">24dp</dimen>
+    <dimen name="panel_gap">16dp</dimen>
+    <dimen name="row_gap">12dp</dimen>
+
+    <!-- フォーカス枠 -->
+    <dimen name="focus_outline_width">3dp</dimen>
+    <dimen name="focus_corner_radius">8dp</dimen>
+</resources>

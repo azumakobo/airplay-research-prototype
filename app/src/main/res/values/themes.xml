@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Leanback には標準で Theme.Leanback が提供されるが、Phase 1 では
+        独自の最低限のテーマで十分。Phase 3 以降で必要なら Leanback テーマに移行する。
+    -->
+    <style name="Theme.AirplayReceiver" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:colorBackground">@color/bg_primary</item>
+        <item name="android:textColor">@color/fg_primary</item>
+    </style>
+</resources>

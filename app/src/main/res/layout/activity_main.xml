@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Phase 3 メイン画面。
+
+    変更点 (Phase 2 → Phase 3):
+    - 右コンテナを以下の 3 段構成に分離
+        1. priority_panel : 重要 5 項目を固定 (State / Input resolution / Decoder / Dropped / Buffer)
+                            label と value を横並び (inline) にしてコンパクト化
+        2. detail_scroll  : 残りの状態項目 (表示解像度 / 画面密度 / 端末 / IP / フレームレート / 遅延)
+                            ScrollView で縦スクロール可能
+        3. log_panel      : ログ表示。文字 14sp、行間 2dp に圧縮 (architecture.md §2.3 更新)
+    - detail:log の weight 比は 2:1 (Phase 2 観察を踏襲)
+    - overlay ON/OFF: right_container の visibility 切替で対応。
+      OFF 時に PlayerView が parent の右端まで自動拡張するよう、
+      PlayerView の goneMarginEnd を 0 にし、constraintEnd を right_container/parent の双方に向ける。
+    - フォーカス制御: detail_scroll に <requestFocus /> を明示。
+      detail_scroll と log_scroll 双方に selector 背景を付けて focus 時に視認可能に。
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:paddingStart="@dimen/safe_area_horizontal"
+    android:paddingEnd="@dimen/safe_area_horizontal"
+    android:paddingTop="@dimen/safe_area_vertical"
+    android:paddingBottom="@dimen/safe_area_vertical">
+
+    <!-- アプリタイトル -->
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="@color/fg_primary"
+        android:textSize="@dimen/text_size_app_title"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!--
+        映像表示エリア。
+        overlay ON の通常時は right_container と並ぶ (weight 1.6 : 1)。
+        overlay OFF (right_container GONE) の時は constraintEnd_toStartOf="@id/right_container"
+        の参照先 GONE になり、ConstraintLayout は PlayerView の右端を parent の右端まで広げる。
+    -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/player_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#000000"
+        android:layout_marginTop="@dimen/panel_gap"
+        android:layout_marginEnd="@dimen/panel_gap"
+        app:layout_goneMarginEnd="0dp"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/right_container"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_weight="1.6"
+        app:resize_mode="fit"
+        app:use_controller="false"
+        app:surface_type="surface_view" />
+
+    <!-- 右: 情報パネル全体 (overlay ON/OFF の対象) -->
+    <LinearLayout
+        android:id="@+id/right_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:layout_marginTop="@dimen/panel_gap"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toEndOf="@id/player_view"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_weight="1">
+
+        <!-- 1. 優先パネル (固定、focus 取らない) -->
+        <LinearLayout
+            android:id="@+id/priority_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/panel_bg"
+            android:padding="@dimen/panel_padding">
+
+            <LinearLayout style="@style/PriorityRow">
+                <TextView
+                    style="@style/PriorityRow.Label"
+                    android:text="@string/label_state" />
+                <TextView
+                    android:id="@+id/value_state"
+                    style="@style/PriorityRow.Value"
+                    android:textColor="@color/accent_idle"
+                    android:text="@string/state_idle"
+                    tools:text="Playing" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/PriorityRow">
+                <TextView
+                    style="@style/PriorityRow.Label"
+                    android:text="@string/label_play_resolution" />
+                <TextView
+                    android:id="@+id/value_play_resolution"
+                    style="@style/PriorityRow.Value"
+                    tools:text="1920×1080" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/PriorityRow">
+                <TextView
+                    style="@style/PriorityRow.Label"
+                    android:text="@string/label_decoder" />
+                <TextView
+                    android:id="@+id/value_decoder"
+                    style="@style/PriorityRow.Value"
+                    tools:text="c2.goldfish.h264" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/PriorityRow">
+                <TextView
+                    style="@style/PriorityRow.Label"
+                    android:text="@string/label_dropped" />
+                <TextView
+                    android:id="@+id/value_dropped"
+                    style="@style/PriorityRow.Value"
+                    android:text="@string/value_zero" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/PriorityRow">
+                <TextView
+                    style="@style/PriorityRow.Label"
+                    android:text="@string/label_buffer" />
+                <TextView
+                    android:id="@+id/value_buffer"
+                    style="@style/PriorityRow.Value"
+                    tools:text="32000 ms" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!--
+            2. 詳細スクロール (focus 可、初期 focus)。
+            nextFocusDown を log_scroll に明示することで、ScrollView の内部スクロール末端で
+            DPAD_DOWN が log_scroll に focus を渡す Android 標準挙動を有効化する。
+        -->
+        <ScrollView
+            android:id="@+id/detail_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:background="@drawable/panel_bg_focusable"
+            android:fillViewport="true"
+            android:scrollbars="vertical"
+            android:layout_marginTop="@dimen/panel_gap"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@id/log_scroll"
+            android:nextFocusForward="@id/log_scroll">
+
+            <LinearLayout
+                android:id="@+id/detail_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/panel_padding">
+
+                <!-- 起動直後の初期 focus 先 -->
+                <requestFocus />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_resolution" />
+                <TextView
+                    android:id="@+id/value_resolution"
+                    style="@style/StatusRow.Value"
+                    tools:text="1920 × 1080 px" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_density" />
+                <TextView
+                    android:id="@+id/value_density"
+                    style="@style/StatusRow.Value"
+                    tools:text="320 dpi" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_device" />
+                <TextView
+                    android:id="@+id/value_device"
+                    style="@style/StatusRow.Value"
+                    tools:text="Google sdk_google_atv64_arm64" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_ip" />
+                <TextView
+                    android:id="@+id/value_ip"
+                    style="@style/StatusRow.Value"
+                    tools:text="10.0.2.15" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_framerate" />
+                <TextView
+                    android:id="@+id/value_framerate"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_none" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_latency" />
+                <TextView
+                    android:id="@+id/value_latency"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_none" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <!-- Phase 4: Codec / 4K Support セクション -->
+                <TextView
+                    style="@style/StatusRow.Label"
+                    android:text="@string/codec_section_title"
+                    android:textStyle="bold" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_avc_4k30" />
+                <TextView
+                    android:id="@+id/value_avc_4k30"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_unknown" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_hevc_4k30" />
+                <TextView
+                    android:id="@+id/value_hevc_4k30"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_unknown" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_avc_4k60" />
+                <TextView
+                    android:id="@+id/value_avc_4k60"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_unknown" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_hevc_4k60" />
+                <TextView
+                    android:id="@+id/value_hevc_4k60"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_unknown" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_low_latency" />
+                <TextView
+                    android:id="@+id/value_low_latency"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_unknown" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_selected_decoder" />
+                <TextView
+                    android:id="@+id/value_selected_decoder"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_none" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <!-- Phase 5: AirPlay Receiver Discovery / Server (検証中) -->
+                <TextView
+                    style="@style/StatusRow.Label"
+                    android:text="@string/airplay_section_title"
+                    android:textStyle="bold" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_discovery_status" />
+                <TextView
+                    android:id="@+id/value_discovery_status"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/discovery_idle" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_advertised_name" />
+                <TextView
+                    android:id="@+id/value_advertised_name"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/value_none" />
+
+                <View style="@style/StatusRow.Spacer" />
+
+                <TextView style="@style/StatusRow.Label"
+                    android:text="@string/label_server_status" />
+                <TextView
+                    android:id="@+id/value_server_status"
+                    style="@style/StatusRow.Value"
+                    android:text="@string/server_idle" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!--
+            3. ログ Panel。
+            log_panel 自体を focusable にして focus 枠を表示する。
+            内側の log_scroll は focusable=false にし、内容は logger の append で
+            自動的に末尾追従する (binding.logScroll.fullScroll で実装済み)。
+        -->
+        <LinearLayout
+            android:id="@+id/log_panel"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/panel_bg_focusable"
+            android:padding="@dimen/panel_padding"
+            android:layout_marginTop="@dimen/panel_gap"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusLeft="@id/detail_scroll">
+
+            <TextView
+                style="@style/StatusRow.Label"
+                android:text="@string/label_logs" />
+
+            <ScrollView
+                android:id="@+id/log_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/log_bg"
+                android:padding="@dimen/row_gap"
+                android:layout_marginTop="@dimen/row_gap"
+                android:fillViewport="true"
+                android:focusable="false">
+
+                <TextView
+                    android:id="@+id/log_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/fg_secondary"
+                    android:textSize="@dimen/text_size_log"
+                    android:lineSpacingExtra="2dp"
+                    android:textIsSelectable="false" />
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

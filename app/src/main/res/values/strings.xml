@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AirPlay-like Receiver</string>
+
+    <!-- 状態ラベル -->
+    <string name="label_state">状態</string>
+    <string name="label_resolution">表示解像度</string>
+    <string name="label_density">画面密度</string>
+    <string name="label_device">端末</string>
+    <string name="label_ip">IP アドレス</string>
+    <string name="label_play_resolution">再生解像度</string>
+    <string name="label_decoder">デコーダー</string>
+    <string name="label_framerate">フレームレート</string>
+    <string name="label_dropped">Dropped frames</string>
+    <string name="label_buffer">Buffer health</string>
+    <string name="label_latency">遅延</string>
+    <string name="label_logs">ログ</string>
+
+    <!-- 状態値 -->
+    <string name="state_idle">Idle</string>
+    <string name="state_waiting">Waiting</string>
+    <string name="state_connected">Connected</string>
+    <string name="state_playing">Playing</string>
+    <string name="state_error">Error</string>
+
+    <!-- 空欄表示 -->
+    <string name="value_none">—</string>
+    <string name="value_zero">0</string>
+    <string name="value_unknown">Unknown</string>
+    <string name="value_supported">Supported</string>
+    <string name="value_not_supported">Not supported</string>
+
+    <!-- Phase 4: Codec / 4K Support 欄ラベル -->
+    <string name="codec_section_title">Codec / 4K Support</string>
+    <string name="label_avc_4k30">H.264 4K/30</string>
+    <string name="label_hevc_4k30">HEVC 4K/30</string>
+    <string name="label_avc_4k60">H.264 4K/60</string>
+    <string name="label_hevc_4k60">HEVC 4K/60</string>
+    <string name="label_low_latency">LowLatency</string>
+    <string name="label_selected_decoder">Selected decoder</string>
+
+    <!-- Phase 5: AirPlay Discovery / Server ラベル -->
+    <string name="airplay_section_title">AirPlay Receiver (検証中)</string>
+    <string name="label_discovery_status">Discovery</string>
+    <string name="label_server_status">Server</string>
+    <string name="label_advertised_name">Advertised name</string>
+
+    <string name="discovery_idle">Idle</string>
+    <string name="discovery_registering">Registering…</string>
+    <string name="discovery_advertising">Advertising</string>
+    <string name="discovery_unregistering">Unregistering…</string>
+    <string name="discovery_error">Error</string>
+
+    <string name="server_idle">Idle</string>
+    <string name="server_listening">Listening</string>
+    <string name="server_connection">Connection received</string>
+    <string name="server_error">Error</string>
+</resources>

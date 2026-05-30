@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Android のスタイル名のドット記法 (A.B) は親スタイル A の暗黙参照になる。
+        StatusRow.Label / StatusRow.Value / StatusRow.Spacer のため、
+        空の親スタイル StatusRow を定義しておく必要がある。
+    -->
+    <style name="StatusRow" />
+
+    <!-- 状態行: ラベル (小さく目立たない色) -->
+    <style name="StatusRow.Label" parent="android:Widget.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/fg_label</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- 状態行: 値 (大きく明るく) -->
+    <style name="StatusRow.Value" parent="android:Widget.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_size_status</item>
+        <item name="android:textColor">@color/fg_primary</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:text">@string/value_none</item>
+    </style>
+
+    <!-- 行間スペーサ -->
+    <style name="StatusRow.Spacer">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/row_gap</item>
+    </style>
+
+    <!--
+        Phase 3: 優先パネル用の 1 行 inline スタイル。
+        label と value を横並びにして縦方向にコンパクトにする。
+    -->
+    <style name="PriorityRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_marginBottom">@dimen/priority_row_gap</item>
+    </style>
+
+    <style name="PriorityRow.Label" parent="android:Widget.TextView">
+        <item name="android:layout_width">@dimen/priority_row_label_width</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/priority_row_label_size</item>
+        <item name="android:textColor">@color/fg_label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="PriorityRow.Value" parent="android:Widget.TextView">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">@dimen/priority_row_value_size</item>
+        <item name="android:textColor">@color/fg_primary</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:text">@string/value_none</item>
+    </style>
+</resources>

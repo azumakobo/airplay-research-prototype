@@ -1,0 +1,49 @@
+# Gradle
+.gradle/
+build/
+local.properties
+captures/
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Android build artifacts
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Keystore / signing (do not commit; see docs/limitations.md §4)
+*.jks
+*.keystore
+keystore.properties
+
+# Secrets / credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.cer
+*.crt
+*.mobileprovision
+gcp-sa.json
+firebase-adminsdk*.json
+
+# Logs
+*.log
+
+# Archives / distributables
+*.zip
+
+# Field-test records & captures contain real local network data (private LAN IPs).
+# Excluded from the public repository.
+reports/
+dist/captures/
+dist/app-debug.apk
